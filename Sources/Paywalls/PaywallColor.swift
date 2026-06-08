@@ -45,6 +45,18 @@ public struct PaywallColor {
     // Only available from iOS 13
     fileprivate var _underlyingColor: (any Sendable)?
 
+    /// "Designated" initializer.
+    ///
+    /// Declared in the struct body (rather than an extension) to suppress the
+    /// synthesized memberwise initializer. Under the Xcode 27 toolchain the
+    /// compiler synthesizes `init(stringRepresentation:)` (omitting the
+    /// `fileprivate` optional `_underlyingColor`), which collides with the
+    /// throwing `public init(stringRepresentation:) throws` below.
+    private init(stringRepresentation: String, underlyingColor: (any Sendable)?) {
+        self.stringRepresentation = stringRepresentation
+        self._underlyingColor = underlyingColor
+    }
+
 }
 
 // MARK: - Public constructors
@@ -119,12 +131,6 @@ private extension PaywallColor {
     }
 
     #endif
-
-    /// "Designated" initializer
-    private init(stringRepresentation: String, underlyingColor: (any Sendable)?) {
-        self.stringRepresentation = stringRepresentation
-        self._underlyingColor = underlyingColor
-    }
 
 }
 
